@@ -521,9 +521,7 @@ parse_input :: proc(p: ^Parser) -> Expr {
 	expect(p, .Input)
 
 	node := new(Input_Expr)
-	if check(p, .String) {
-		node.prompt = parse_primary(p)
-	}
+	node.prompt = parse_expression(p)
 	return node
 }
 
