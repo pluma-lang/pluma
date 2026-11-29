@@ -1,0 +1,72 @@
+let Account be map with
+    "name": nothing
+    "password": nothing
+    "balance": 0
+
+    "make": function with name, password
+        let new be copy itself
+        "name" from new is name
+        "password" from new is password
+        return new
+
+    "check password": function with
+        let typed be input "Enter password: "
+        if typed == "password" from itself then
+            return true
+
+        return false
+
+    "deposit": function with amount
+        "balance" from itself is ("balance" from itself) + amount
+
+    "withdraw": function with amount
+        if amount >= "balance" from itself then
+            print "Amount is greater than balance"
+        else
+            "balance" from itself is ("balance" from itself) - amount
+
+    "check": function with
+        print "Your balance is: " + string ("balance" from itself) + "€"
+
+
+
+print "Creating account..."
+let name be input "Insert account name: "
+let password be input "Insert password: "
+
+let account be ("make" from Account) with name, password
+
+foreach i in range from 0 to 100 then
+    print nothing
+
+print "Welcome to the Pluma Banking Servise (PBS)"
+print "Please choose any of the four options to proceed"
+
+while true then
+    print nothing
+    print "1. DEPOSIT"
+    print "2. WITHDRAW"
+    print "3. CHECK"
+    print "4. EXIT"
+    let choice be number input ">> "
+
+    if choice == 1 then
+        if (("check password" from account) with) then
+            let amount be number input "Enter amount: "
+            ("deposit" from account) with amount
+        else
+            print "Wrong password!"
+    if choice == 2 then
+        if (("check password" from account) with) then
+            let amount be number input "Enter amount: "
+            ("withdraw" from account) with amount
+        else
+            print "Wrong password!"
+    if choice == 3 then
+        if (("check password" from account) with) then
+            ("check" from account) with
+        else
+            print "Wrong password!"
+    if choice == 4 then
+        print "Thank you for choosing PBS"
+        break
