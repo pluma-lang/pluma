@@ -102,6 +102,9 @@ let enemy be ("make" from Entity) with 2
 "y" from enemy is 4
 
 while true then
+    foreach i in range from 0 to 100 then
+        print nothing
+
     print_map with
     let move be input "(w a s d): "
 
