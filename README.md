@@ -5,6 +5,15 @@
 # this is a comment
 ```
 
+## Operators
+| Type           | Operator       |
+| :------------- | -------------: |
+| Arithemtic     | + - % * / ^    |
+| Sqaure root    | square root of ... |
+| Boolean        | and or not     |
+| Comparison     | == != < > <= >= |
+| Collections    | in             |
+
 ## I/O
 ```
 print "Hello World!"

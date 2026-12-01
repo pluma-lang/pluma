@@ -977,6 +977,22 @@ eval :: proc(e: Expr) -> Value {
 		fn := gc_new_function()
 		fn.declaration = n.declaration
 		return fn
+	case ^Sqrt_Expr:
+		value := eval(n.value)
+
+		#partial switch x in value {
+		case i64:
+			if x < 0 {
+				runtime_error(n.line, "cannot take the square root of a negative number")
+			}
+			return math.sqrt_f64(f64(x))
+		case f64:
+			if x < 0 {
+				runtime_error(n.line, "cannot take the square root of a negative number")
+			}
+			return math.sqrt_f64(x)
+		}
+
 	}
 
 

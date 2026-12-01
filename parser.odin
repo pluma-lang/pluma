@@ -24,6 +24,7 @@ Expr :: union {
 	^Minimum_Expr,
 	^Maximum_Expr,
 	^Function_Expr,
+	^Sqrt_Expr
 }
 
 Int_Lit      :: struct { value: i64 }
@@ -49,6 +50,7 @@ Convert_Expr :: struct { target: Token_Kind, value: Expr, line: int }
 Minimum_Expr :: struct { value: Expr, line: int }
 Maximum_Expr :: struct { value: Expr, line: int }
 Function_Expr :: struct { declaration: ^Function_Stmt }
+Sqrt_Expr    :: struct { value: Expr, line: int }
 
 Stmt :: union {
 	^Let_Stmt,
@@ -184,6 +186,7 @@ parse_primary :: proc(p: ^Parser) -> Expr {
 	case .Minimum: return parse_min(p)
 	case .Maximum: return parse_max(p)
 	case .Function: return parse_function_expr(p)
+	case .Square: return parse_sqrt(p)
 
 	case .L_Paren:
 		advance(p)
@@ -314,6 +317,18 @@ parse_and :: proc(p: ^Parser) -> Expr {
 	}
 
 	return left
+}
+
+parse_sqrt :: proc(p: ^Parser) -> Expr {
+	tok := expect(p, .Square)
+	expect(p, .Root)
+	expect(p, .Of)
+
+	node := new(Sqrt_Expr)
+	node.value = parse_expression(p)
+	node.line = tok.line
+
+	return node
 }
 
 parse_expression :: proc(p: ^Parser) -> Expr {

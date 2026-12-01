@@ -7,7 +7,7 @@ import "core:strings"
 
 Token_Kind :: enum {
 	Print, Input, Length, Range, Slice, Copy, To_Number, To_String, List, Map, With,
-	Minimum, Maximum, Of,
+	Minimum, Maximum, Square, Root, Of,
 	If, Else, Foreach, While, Then, In, From, To, Append, Break, Continue,
 	Let, Function, Return, Is, Sort, Random,
 	And, Or, Not,
@@ -49,6 +49,8 @@ keyword_kind :: proc(word: string) -> (Token_Kind, bool) {
 	case "random":					return .Random, true
 	case "minimum":					return .Minimum, true
 	case "maximum":					return .Maximum, true
+	case "square":					return .Square, true
+	case "root":					return .Root, true
 	case "of":						return .Of, true
 	case "map":                     return .Map, true
 	case "with":                    return .With, true
