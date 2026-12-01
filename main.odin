@@ -623,6 +623,33 @@ eval_binary :: proc(n: ^Binary) -> Value {
 	case .Less_Eq:    return compare_values(left, right, n.line) <= 0
 	case .Eq_Eq:      return values_equal(left, right)
 	case .Not_Eq:     return !values_equal(left, right)
+	case .In:
+	    #partial switch collection in right {
+	    case ^List:
+	        for item in collection.items {
+	            if values_equal(left, item) {
+	                return true
+	            }
+	        }
+	        return false
+
+	    case string:
+	        value, ok := left.(string)
+	        if !ok {
+	            runtime_error(n.line, "string membership requires a string")
+	        }
+	        return strings.contains(collection, value)
+
+	    case ^Map:
+	        key, ok := left.(string)
+	        if !ok {
+	            runtime_error(n.line, "map keys must be strings")
+	        }
+	        _, found := collection.entries[key]
+	        return found
+	    }
+
+	    runtime_error(n.line, "right operand of 'in' must be a list, string or map")
 	}
 
 	runtime_error(n.line, "unknown operator")

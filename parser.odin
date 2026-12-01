@@ -286,7 +286,7 @@ parse_term :: proc(p: ^Parser) -> Expr {
 
 is_comparison :: proc(kind: Token_Kind) -> bool {
 	#partial switch kind {
-	case .Greater, .Less, .Greater_Eq, .Less_Eq, .Eq_Eq, .Not_Eq:
+	case .Greater, .Less, .Greater_Eq, .Less_Eq, .Eq_Eq, .Not_Eq, .In:
 		return true
 	}
 	return false
